@@ -1,0 +1,110 @@
+﻿Project 4-Car Database
+
+
+Research-
+Data consists of raw, unorganized facts like numbers, text, or images, which can be processed to extract meaningful information. It can exist in raw or processed forms.
+A database is a structured collection of data designed for efficient storage, retrieval, and manipulation. It acts as a centralized repository accessible and manageable by multiple users or applications.
+High-performing databases are crucial for organizations, supporting operations such as digital libraries, reservations, and inventory management. They are essential because they:
+* Scale efficiently for large data volumes,
+* Ensure data integrity through rules and constraints,
+* Protect data with secure access and compliance,
+* Enable analytics for informed business decisions
+I used https://www.carwale.com for car values as sample inputs.
+Links-
+https://www.geeksforgeeks.org
+https://en.wikipedia.org/
+
+
+Analyze-
+Databases in Structured Systems
+Databases organize data into structured formats, enabling efficient storage, retrieval, and management. They can be used to store data in specific order and in a systematic way.
+Ideate-
+In this project, a database is used to store car data of a car showroom with multiple brands.
+After researching on multiple dealerships, average increment in on road price after ex-showroom price is 40%.This is used to calculate on road prices in a database.
+This data is then arranged in ascending order using the Bubble Sort Method.
+
+
+Build-
+#include <stdio.h>
+#include <string.h>
+
+
+struct cars
+{
+    char company[20];
+    char model[20];
+    float ex_price;
+    float onroad;
+};
+
+
+int main()
+{
+    int n;
+    printf("Enter number of data inputs - ");
+    scanf("%d", &n);
+    struct cars car[n];
+    int t;
+    char y[20];
+    char u[20];
+
+
+    printf("Enter cars and their ex-showroom prices - ");
+    for (int i=0; i<n; i++)
+    {
+        printf("\n\nEnter Company : ");
+        scanf("%s", car[i].company);
+        printf("\nEnter Model : ");
+        scanf("%s", car[i].model);
+        printf("\nEnter Ex-Showroom Price : ");
+        scanf("%f", &car[i].ex_price);
+    }
+
+
+    for (int j=0; j<n; j++)
+    {
+        car[j].onroad=car[j].ex_price*1.4;
+    }
+
+
+    for (int c=0; c<n; c++)
+    {
+        for (int a = c + 1; a < n; a++)
+        {
+            if (car[a].onroad > car[c].onroad)
+            {
+                t = car[c].onroad;
+                car[c].onroad = car[a].onroad;
+                car[a].onroad = t;
+
+
+                strcpy(y, car[c].company);
+                strcpy(car[c].company, car[a].company);
+                strcpy(car[a].company, y);
+
+
+                strcpy(u, car[c].model);
+                strcpy(car[c].model, car[a].model);
+                strcpy(car[a].model, u);
+            }
+        }
+    }
+
+
+    printf("\n\nCars according to arranged prices - \n\n");
+    printf("| Sr no.   | Company           | Model              | OnRoad Price        |\n");
+
+
+    for (int k=0; k<n; k++)
+    {
+        int l = k+1;
+        printf("| %-8d | %-17s | %-18s | %-19.2f |\n", l, car[k].company, car[k].model, car[k].onroad);
+    }
+    return 0;}
+
+
+
+
+
+
+Testing-
